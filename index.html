@@ -57,40 +57,11 @@ section .section-desc{color:var(--text-secondary);font-size:.95rem;margin-bottom
 .note-badge{position:absolute;top:12px;right:12px;font-size:.6rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;background:#e11d48;color:#fff;opacity:0;transition:opacity .25s}
 .note-card-link:hover .note-badge{opacity:1}
 .comment-area{max-width:var(--max-width);margin:0 auto;padding:0 24px 80px}
-.comment-area .comment-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px}
-.comment-area .comment-head .head-left h2{margin-bottom:0}
-.comment-area .comment-head .head-left .section-desc{margin-bottom:0}
-.comment-area .admin-btn{font-size:.75rem;color:var(--text-secondary);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer;transition:all .2s;white-space:nowrap}
-.comment-area .admin-btn:hover{border-color:var(--accent);color:var(--accent)}
-.comment-area .admin-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.comment-area .admin-btn .key-hint{opacity:.4;margin-left:4px}
-.comment-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
-.comment-form input,.comment-form textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:var(--font-sans);font-size:.9rem;color:var(--text);background:var(--bg);outline:none;transition:border-color .2s;box-sizing:border-box}
-.comment-form input:focus,.comment-form textarea:focus{border-color:var(--accent)}
-.comment-form input{margin-bottom:12px}
-.comment-form textarea{min-height:90px;resize:vertical;margin-bottom:12px}
-.comment-form .form-row{display:flex;gap:12px;margin-bottom:12px}
-.comment-form .form-row input{flex:1;margin-bottom:0}
-.comment-form .btn-submit{padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s}
-.comment-form .btn-submit:hover{background:#1d4ed8}
-.comment-list{display:flex;flex-direction:column;gap:12px}
-.comment-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;transition:all .25s}
-.comment-item .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.comment-item .name{font-weight:600;font-size:.9rem;color:var(--text)}
-.comment-item .time{font-size:.75rem;color:var(--text-secondary)}
-.comment-item .text{font-size:.9rem;color:var(--text-secondary);line-height:1.7}
-.comment-item .text p{margin:0}
-.comment-item .delete-btn{display:none;position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;border:none;background:#fee2e2;color:#e11d48;font-size:.85rem;cursor:pointer;transition:all .2s;align-items:center;justify-content:center}
-.comment-item .delete-btn:hover{background:#e11d48;color:#fff}
-.comment-item .delete-btn.show{display:flex}
-.comment-empty{padding:40px;text-align:center;color:var(--text-secondary);font-size:.9rem}
-.comment-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 24px;border-radius:8px;font-size:.85rem;font-weight:500;color:#fff;opacity:0;transition:opacity .4s;z-index:200;pointer-events:none}
-.comment-toast.show{opacity:1}
 footer{text-align:center;padding:32px 24px;color:var(--text-secondary);font-size:.8rem;border-top:1px solid var(--border)}
 footer .heart{color:#e11d48}
 .fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .fade-in.visible{opacity:1;transform:translateY(0)}
-@media(max-width:600px){nav ul{gap:16px}nav ul a{font-size:.8rem}.hero h1{font-size:1.6rem}.hero .subtitle{font-size:.95rem}.about-content{padding:24px}.notes-grid{grid-template-columns:repeat(2,1fr)}.comment-form .form-row{flex-direction:column}.comment-form .form-row input{margin-bottom:0}}
+@media(max-width:600px){nav ul{gap:16px}nav ul a{font-size:.8rem}.hero h1{font-size:1.6rem}.hero .subtitle{font-size:.95rem}.about-content{padding:24px}.notes-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -116,9 +87,6 @@ footer .heart{color:#e11d48}
 <div class="about-content">
 <p>这里整理了我本科期间的课程笔记，涵盖了电子信息工程专业的主要课程。笔记以 <span class="highlight">PDF</span> 形式提供，点击卡片即可下载。</p><p>注：模拟电子线路和数字信号处理的笔记超过 GitHub 文件大小限制，已拆分为两个分卷下载。下载后运行 <code>merge_notes.bat</code> 即可合并。</p>
 <p>状态：<span class="highlight">基本更新完毕</span>，有重大错误会继续更改。</p>
-<div class="feedback">
-<i class="fab fa-qq"></i> 反馈方式：北雷村电子厂中找同名 QQ，或<a href="#comment" style="color:var(--accent);text-decoration:underline">评论区</a>指出
-</div>
 </div>
 </section>
 <section id="notes">
@@ -144,77 +112,27 @@ footer .heart{color:#e11d48}
 </div>
 </section>
 <div id="comment" class="comment-area">
-<div class="comment-head">
-<div class="head-left">
 <h2>评论</h2>
 <p class="section-desc">Comments</p>
+<div id="giscus-comments"></div>
 </div>
-<button class="admin-btn" onclick="toggleAdmin()" id="adminBtn"><i class="fas fa-shield-alt"></i> 管理</button>
-</div>
-<div class="comment-form">
-<div class="form-row">
-<input type="text" id="commentName" placeholder="你的昵称" maxlength="20">
-<input type="text" id="commentContact" placeholder="QQ / 邮箱（选填）" maxlength="50">
-</div>
-<textarea id="commentContent" placeholder="写下你的评论…" maxlength="500"></textarea>
-<button class="btn-submit" onclick="submitComment()">发表评论</button>
-</div>
-<div id="commentList" class="comment-list"></div>
-</div>
-<div id="commentToast" class="comment-toast"></div>
 <footer>&copy; 2026 摸鱼少年 &middot; Made with <span class="heart">&hearts;</span></footer>
+<script src="https://giscus.app/client.js"
+        data-repo="moyvshaonian/moyvshaonian.github.io"
+        data-repo-id="R_kgDOTINoPA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTINoPM4DAIAw"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
 <script>
-const ADMIN_PASSWORD='admin123';
-const STORAGE_KEY='moyu_notes_comments';
-let isAdmin=false;
-function loadComments(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}catch{return[]}}
-function saveComments(c){localStorage.setItem(STORAGE_KEY,JSON.stringify(c))}
-function renderComments(){
-const list=document.getElementById('commentList');
-const comments=loadComments();
-if(comments.length===0){
-list.innerHTML='<div class="comment-empty">暂无评论，来说点什么吧</div>';
-return;
-}
-list.innerHTML=comments.map((c,i)=>'<div class="comment-item fade-in">'
-+'<button class="delete-btn'+(isAdmin?' show':'')+'" onclick="deleteComment('+i+')" title="删除评论">&times;</button>'
-+'<div class="meta">'
-+'<span class="name">'+escapeHtml(c.name||'匿名')+'</span>'
-+'<span class="time">'+c.time+'</span>'
-+'</div>'
-+'<div class="text"><p>'+escapeHtml(c.content)+'</p></div>'
-+'</div>'
-).join('');
-setTimeout(()=>{document.querySelectorAll('.comment-item.fade-in').forEach(el=>{el.classList.add('visible')})},100);
-}
-function toggleAdmin(){
-if(isAdmin){isAdmin=false;document.getElementById('adminBtn').classList.remove('active');renderComments();showToast('已退出管理','#666');return;}
-const pwd=prompt('请输入管理员密码：');
-if(pwd===ADMIN_PASSWORD){isAdmin=true;document.getElementById('adminBtn').classList.add('active');renderComments();showToast('管理模式已开启','#059669');}
-else if(pwd!==null){showToast('密码错误','#e11d48');}
-}
-function deleteComment(index){
-if(!isAdmin)return;
-if(!confirm('确认删除这条评论吗？'))return;
-const comments=loadComments();comments.splice(index,1);saveComments(comments);renderComments();showToast('评论已删除','#e11d48');
-}
-function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
-function showToast(msg,bg){const t=document.getElementById('commentToast');t.textContent=msg;t.style.background=bg||'#333';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
-function submitComment(){
-const name=document.getElementById('commentName').value.trim();
-const contact=document.getElementById('commentContact').value.trim();
-const content=document.getElementById('commentContent').value.trim();
-if(!name)return showToast('请输入昵称','#e11d48');
-if(!content)return showToast('请输入评论内容','#e11d48');
-const now=new Date();
-const timeStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-const comments=loadComments();comments.unshift({name,contact,content,time:timeStr});saveComments(comments);
-document.getElementById('commentName').value='';document.getElementById('commentContact').value='';document.getElementById('commentContent').value='';
-renderComments();showToast('评论发表成功','#059669');
-}
-renderComments();
-const observer=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&(t.target.classList.add('visible'),observer.unobserve(t.target))})},{threshold:.1});
-document.querySelectorAll('section,.about-content,.note-card,.note-card-link,.comment-area,.notes-section-header').forEach(e=>{e.classList.add('fade-in'),observer.observe(e)});
 document.querySelectorAll('nav a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth',block:'start'})})});
 </script>
 </body>

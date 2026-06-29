@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="摸鱼少年的笔记分享站 - 本科笔记">
+<title>摸鱼少年的笔记分享站</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--bg:#fafafa;--bg-card:#fff;--text:#1a1a2e;--text-secondary:#555;--accent:#2563eb;--accent-light:#dbeafe;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--shadow-hover:0 10px 30px rgba(0,0,0,.08);--radius:12px;--max-width:720px;--nav-height:56px;--font-sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:#1d4ed8}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-height);background:rgba(250,250,250,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center;justify-content:center}
+nav .inner{width:100%;max-width:var(--max-width);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+nav .logo{font-weight:700;font-size:1.05rem;color:var(--text)}
+nav .logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav ul a{font-size:.875rem;font-weight:500;color:var(--text-secondary);position:relative}
+nav ul a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--accent);transition:width .25s;border-radius:1px}
+nav ul a:hover::after{width:100%}
+nav ul a:hover{color:var(--text)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#f0f4ff 0%,#e8ecf4 40%,#fafafa 70%,#f0f2f8 100%);z-index:-1}
+.hero-bg .dot-grid{position:absolute;inset:0;background-image:radial-gradient(#c8d0e0 1px,transparent 1px);background-size:32px 32px;opacity:.4}
+.hero .avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:24px;box-shadow:0 8px 32px rgba(37,99,235,.25);animation:float 4s ease-in-out infinite;border:3px solid #fff}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.hero .subtitle{font-size:1.1rem;color:var(--text-secondary);max-width:480px;margin-bottom:0}
+section{max-width:var(--max-width);margin:0 auto;padding:80px 24px}
+section h2{font-size:1.5rem;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+section .section-desc{color:var(--text-secondary);font-size:.95rem;margin-bottom:32px}
+.about-content{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);font-size:.975rem;color:var(--text-secondary);line-height:1.9}
+.about-content p+p{margin-top:16px}
+.about-content .highlight{color:var(--accent);font-weight:600}
+.about-content .feedback{padding:16px;margin-top:20px;background:var(--accent-light);border-radius:8px;font-size:.9rem;color:var(--text);line-height:1.7}
+.about-content .feedback i{color:var(--accent);margin-right:6px}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.notes-section-header{grid-column:1/-1;font-size:.85rem;font-weight:700;color:var(--accent);padding:20px 0 4px 0;border-bottom:2px solid var(--accent-light);margin-top:8px;letter-spacing:.04em}
+.notes-section-header:first-child{margin-top:0}
+.note-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;transition:all .25s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.note-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),#7c3aed);opacity:0;transition:opacity .25s}
+.note-card:hover::before{opacity:1}
+.note-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+.note-card i{font-size:2rem;color:var(--accent);margin-bottom:12px;display:block}
+.note-card h3{font-size:.95rem;font-weight:600;color:var(--text);line-height:1.4}
+.note-card .note-count{font-size:.75rem;color:var(--text-secondary);margin-top:8px}
+.note-card-link{display:block;color:inherit;cursor:pointer}
+.note-card-link:hover{color:inherit}
+.note-card-link:hover h3{color:var(--accent)}
+.note-badge{position:absolute;top:12px;right:12px;font-size:.6rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;background:#e11d48;color:#fff;opacity:0;transition:opacity .25s}
+.note-card-link:hover .note-badge{opacity:1}
+.comment-area{max-width:var(--max-width);margin:0 auto;padding:0 24px 80px}
+.comment-area .comment-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px}
+.comment-area .comment-head .head-left h2{margin-bottom:0}
+.comment-area .comment-head .head-left .section-desc{margin-bottom:0}
+.comment-area .admin-btn{font-size:.75rem;color:var(--text-secondary);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.comment-area .admin-btn:hover{border-color:var(--accent);color:var(--accent)}
+.comment-area .admin-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.comment-area .admin-btn .key-hint{opacity:.4;margin-left:4px}
+.comment-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
+.comment-form input,.comment-form textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:var(--font-sans);font-size:.9rem;color:var(--text);background:var(--bg);outline:none;transition:border-color .2s;box-sizing:border-box}
+.comment-form input:focus,.comment-form textarea:focus{border-color:var(--accent)}
+.comment-form input{margin-bottom:12px}
+.comment-form textarea{min-height:90px;resize:vertical;margin-bottom:12px}
+.comment-form .form-row{display:flex;gap:12px;margin-bottom:12px}
+.comment-form .form-row input{flex:1;margin-bottom:0}
+.comment-form .btn-submit{padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s}
+.comment-form .btn-submit:hover{background:#1d4ed8}
+.comment-list{display:flex;flex-direction:column;gap:12px}
+.comment-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;transition:all .25s}
+.comment-item .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.comment-item .name{font-weight:600;font-size:.9rem;color:var(--text)}
+.comment-item .time{font-size:.75rem;color:var(--text-secondary)}
+.comment-item .text{font-size:.9rem;color:var(--text-secondary);line-height:1.7}
+.comment-item .text p{margin:0}
+.comment-item .delete-btn{display:none;position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;border:none;background:#fee2e2;color:#e11d48;font-size:.85rem;cursor:pointer;transition:all .2s;align-items:center;justify-content:center}
+.comment-item .delete-btn:hover{background:#e11d48;color:#fff}
+.comment-item .delete-btn.show{display:flex}
+.comment-empty{padding:40px;text-align:center;color:var(--text-secondary);font-size:.9rem}
+.comment-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 24px;border-radius:8px;font-size:.85rem;font-weight:500;color:#fff;opacity:0;transition:opacity .4s;z-index:200;pointer-events:none}
+.comment-toast.show{opacity:1}
+footer{text-align:center;padding:32px 24px;color:var(--text-secondary);font-size:.8rem;border-top:1px solid var(--border)}
+footer .heart{color:#e11d48}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@media(max-width:600px){nav ul{gap:16px}nav ul a{font-size:.8rem}.hero h1{font-size:1.6rem}.hero .subtitle{font-size:.95rem}.about-content{padding:24px}.notes-grid{grid-template-columns:repeat(2,1fr)}.comment-form .form-row{flex-direction:column}.comment-form .form-row input{margin-bottom:0}}
+</style>
+</head>
+<body>
+<nav>
+<div class="inner">
+<div class="logo"><span>摸鱼</span>少年</div>
+<ul>
+<li><a href="#about">关于</a></li>
+<li><a href="#notes">笔记</a></li>
+<li><a href="#comment">评论</a></li>
+</ul>
+</div>
+</nav>
+<section class="hero" id="home">
+<div class="hero-bg"><div class="dot-grid"></div></div>
+<img src="avatar.jpg" alt="摸鱼少年" class="avatar">
+<h1>摸鱼少年的笔记分享站</h1>
+<p class="subtitle">本科课程笔记整理与分享</p>
+</section>
+<section id="about">
+<h2>关于</h2>
+<p class="section-desc">About</p>
+<div class="about-content">
+<p>这里整理了我本科期间的课程笔记，涵盖了电子信息工程专业的主要课程。笔记以 <span class="highlight">PDF</span> 形式提供，点击卡片即可下载。</p><p>注：模拟电子线路和数字信号处理的笔记超过 GitHub 文件大小限制，已拆分为两个分卷下载。下载后运行 <code>merge_notes.bat</code> 即可合并。</p>
+<p>状态：<span class="highlight">基本更新完毕</span>，有重大错误会继续更改。</p>
+<div class="feedback">
+<i class="fab fa-qq"></i> 反馈方式：北雷村电子厂中找同名 QQ，或<a href="#comment" style="color:var(--accent);text-decoration:underline">评论区</a>指出
+</div>
+</div>
+</section>
+<section id="notes">
+<h2>本科笔记</h2>
+<p class="section-desc">Undergraduate Notes</p>
+<div class="notes-grid">
+<div class="notes-section-header"><i class="fas fa-bolt"></i> 一、电路基础</div>
+<a href="circuit_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-bolt"></i><h3>电路原理</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="analog_notes.part1" target="_blank" download class="note-card note-card-link"><i class="fas fa-wave-square"></i><h3>模拟电子线路</h3><div class="note-count">2分卷 下载合并 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="digelec_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-calculator"></i><h3>数字电子线路</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="micro_principle_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-laptop-code"></i><h3>微机原理</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<div class="notes-section-header"><i class="fas fa-chart-line"></i> 二、信号处理</div>
+<a href="signal_system_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-chart-simple"></i><h3>信号与系统</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="dsp_notes.part1" target="_blank" download class="note-card note-card-link"><i class="fas fa-filter"></i><h3>数字信号处理</h3><div class="note-count">2分卷 下载合并 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="random_signal_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-chart-line"></i><h3>随机信号分析</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="image_processing_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-image"></i><h3>现代图像分析</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<div class="notes-section-header"><i class="fas fa-wifi"></i> 三、微波与射频</div>
+<a href="microwave_eng_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-microchip"></i><h3>微波工程</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="rf_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-wifi"></i><h3>射频电路</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="microwave_circuit_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-satellite-dish"></i><h3>微波电子线路</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="antenna_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-signal"></i><h3>天线</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+<a href="radar_notes.pdf" target="_blank" download class="note-card note-card-link"><i class="fas fa-tower-cell"></i><h3>雷达</h3><div class="note-count">点击查看笔记 &rarr;</div><span class="note-badge">PDF</span></a>
+</div>
+</section>
+<div id="comment" class="comment-area">
+<div class="comment-head">
+<div class="head-left">
+<h2>评论</h2>
+<p class="section-desc">Comments</p>
+</div>
+<button class="admin-btn" onclick="toggleAdmin()" id="adminBtn"><i class="fas fa-shield-alt"></i> 管理</button>
+</div>
+<div class="comment-form">
+<div class="form-row">
+<input type="text" id="commentName" placeholder="你的昵称" maxlength="20">
+<input type="text" id="commentContact" placeholder="QQ / 邮箱（选填）" maxlength="50">
+</div>
+<textarea id="commentContent" placeholder="写下你的评论…" maxlength="500"></textarea>
+<button class="btn-submit" onclick="submitComment()">发表评论</button>
+</div>
+<div id="commentList" class="comment-list"></div>
+</div>
+<div id="commentToast" class="comment-toast"></div>
+<footer>&copy; 2026 摸鱼少年 &middot; Made with <span class="heart">&hearts;</span></footer>
+<script>
+const ADMIN_PASSWORD='admin123';
+const STORAGE_KEY='moyu_notes_comments';
+let isAdmin=false;
+function loadComments(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}catch{return[]}}
+function saveComments(c){localStorage.setItem(STORAGE_KEY,JSON.stringify(c))}
+function renderComments(){
+const list=document.getElementById('commentList');
+const comments=loadComments();
+if(comments.length===0){
+list.innerHTML='<div class="comment-empty">暂无评论，来说点什么吧</div>';
+return;
+}
+list.innerHTML=comments.map((c,i)=>'<div class="comment-item fade-in">'
++'<button class="delete-btn'+(isAdmin?' show':'')+'" onclick="deleteComment('+i+')" title="删除评论">&times;</button>'
++'<div class="meta">'
++'<span class="name">'+escapeHtml(c.name||'匿名')+'</span>'
++'<span class="time">'+c.time+'</span>'
++'</div>'
++'<div class="text"><p>'+escapeHtml(c.content)+'</p></div>'
++'</div>'
+).join('');
+setTimeout(()=>{document.querySelectorAll('.comment-item.fade-in').forEach(el=>{el.classList.add('visible')})},100);
+}
+function toggleAdmin(){
+if(isAdmin){isAdmin=false;document.getElementById('adminBtn').classList.remove('active');renderComments();showToast('已退出管理','#666');return;}
+const pwd=prompt('请输入管理员密码：');
+if(pwd===ADMIN_PASSWORD){isAdmin=true;document.getElementById('adminBtn').classList.add('active');renderComments();showToast('管理模式已开启','#059669');}
+else if(pwd!==null){showToast('密码错误','#e11d48');}
+}
+function deleteComment(index){
+if(!isAdmin)return;
+if(!confirm('确认删除这条评论吗？'))return;
+const comments=loadComments();comments.splice(index,1);saveComments(comments);renderComments();showToast('评论已删除','#e11d48');
+}
+function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function showToast(msg,bg){const t=document.getElementById('commentToast');t.textContent=msg;t.style.background=bg||'#333';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function submitComment(){
+const name=document.getElementById('commentName').value.trim();
+const contact=document.getElementById('commentContact').value.trim();
+const content=document.getElementById('commentContent').value.trim();
+if(!name)return showToast('请输入昵称','#e11d48');
+if(!content)return showToast('请输入评论内容','#e11d48');
+const now=new Date();
+const timeStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+const comments=loadComments();comments.unshift({name,contact,content,time:timeStr});saveComments(comments);
+document.getElementById('commentName').value='';document.getElementById('commentContact').value='';document.getElementById('commentContent').value='';
+renderComments();showToast('评论发表成功','#059669');
+}
+renderComments();
+const observer=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&(t.target.classList.add('visible'),observer.unobserve(t.target))})},{threshold:.1});
+document.querySelectorAll('section,.about-content,.note-card,.note-card-link,.comment-area,.notes-section-header').forEach(e=>{e.classList.add('fade-in'),observer.observe(e)});
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>

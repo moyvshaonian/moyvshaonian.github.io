@@ -1,0 +1,7 @@
+# Dependencies & OS files
+.agents/
+.DS_Store
+Thumbs.db
+# Temp reference articles
+ref_article.html
+ref_site.html

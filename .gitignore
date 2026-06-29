@@ -5,3 +5,7 @@ Thumbs.db
 # Temp reference articles
 ref_article.html
 ref_site.html
+
+push_to_github.bat
+git-proxy.sh
+gh_test.txt

@@ -9,3 +9,5 @@ ref_site.html
 push_to_github.bat
 git-proxy.sh
 gh_test.txt
+
+backend/node_modules/
